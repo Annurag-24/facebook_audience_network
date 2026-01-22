@@ -1,53 +1,39 @@
-// Module: facebook_audience_network/build.gradle (Groovy)
-
-// Use the plugins DSL (replaces old buildscript/classpath)
 plugins {
     id 'com.android.library'
-}
-
-group   = 'com.dsi.facebook_audience_network'
-version = '1.0-SNAPSHOT'
-
-repositories {
-    google()
-    mavenCentral()   // jcenter() is sunset — remove it
+    id 'org.jetbrains.kotlin.android'
 }
 
 android {
     namespace 'com.dsi.facebook_audience_network'
-    compileSdkVersion 36       // align with app & plugins
+    compileSdk 35
 
     defaultConfig {
-        minSdkVersion 21       // AGP 8+ requires minSdk >= 21
+        minSdk 21
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles "consumer-rules.pro"
     }
 
-    // Optional but tidy for a library
-    buildFeatures {
-        buildConfig = false
+    buildFeatures { buildConfig = false }
+
+    lint { disable 'InvalidPackage' }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
-    lint {
-        disable 'InvalidPackage'
+    kotlinOptions {
+        jvmTarget = '17'
     }
+}
 
-    // (If you see Java/Kotlin toolchain warnings, uncomment below)
-    // compileOptions {
-    //     sourceCompatibility JavaVersion.VERSION_17
-    //     targetCompatibility JavaVersion.VERSION_17
-    // }
-    // kotlinOptions { jvmTarget = '17' }
+repositories {
+    google()
+    mavenCentral()
 }
 
 dependencies {
-    // AndroidX (latest stable)
-    implementation "androidx.lifecycle:lifecycle-runtime:2.9.3"      // Aug 27, 2025
-    implementation "androidx.annotation:annotation:1.9.1"            // Oct 30, 2024
-
-    // Meta Audience Network SDK (latest stable)
-    implementation "com.facebook.android:audience-network-sdk:6.20.0"
-
-    // Flutter host will provide this jar during build
+    implementation "androidx.annotation:annotation:1.9.1"
+    implementation "com.facebook.android:audience-network-sdk:6.21.0"
     compileOnly files('tempLibs/flutter.jar')
 }
